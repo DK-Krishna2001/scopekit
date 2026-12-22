@@ -1,0 +1,26 @@
+.landing .wrap {max-width:1200px}
+.hero {display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:5%;padding:clamp(50px,5vw,80px) 0}
+.intro h1 {font-size:clamp(46px,5.2vw,76px);letter-spacing:-.04em;line-height:1.05}
+.intro h1 span {color:var(--purple)}
+.intro p {font-size:clamp(17px,1.4vw,20px);max-width:455px;line-height:1.6;margin:26px 0 32px;color:#52576b}
+.intro .primary {min-height:52px;font-size:16px;padding-inline:24px;gap:18px}
+.intro small {display:block;margin-top:14px;color:var(--muted);font-size:14px}
+figure {margin:0;position:relative}
+figcaption {position:absolute;top:100%;right:0;font-size:12px;color:var(--muted);padding:6px}
+.landing .stage {padding:7% 10%;border-radius:24px;overflow:hidden}
+.landing .paper {transform:rotate(3deg);box-shadow:0 14px 30px #21144219}
+.landing article {min-height:0}
+.features {display:grid;grid-template-columns:repeat(3,1fr);gap:6%;padding:48px 0;border-top:1px solid var(--line)}
+.features h2 {margin:14px 0 6px;font-size:21px;letter-spacing:-.03em}
+.features p {color:#55596e;line-height:1.65}
+.landing footer {padding:22px 0 34px;border-top:1px solid var(--line);text-align:left;margin-top:0}
+@media(max-width:850px){
+  .hero {grid-template-columns:1fr;gap:40px}
+  .intro {text-align:center}
+  .intro h1 {font-size:clamp(38px,10vw,62px)}
+  .intro p {margin:20px auto 26px}
+  figure {max-width:510px;width:100%;margin:auto}
+  .features {grid-template-columns:1fr;gap:28px;padding:36px 0}
+  .features h2 {margin-top:8px}
+  .landing .stage {padding:7%}
+}

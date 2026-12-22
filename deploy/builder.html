@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a freelance project proposal with a clear scope, timeline, and itemized quote. Save locally or print to PDF.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Proposal builder · ScopeKit</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="core.js" defer></script>
+  <script src="ui.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#editor">Skip to proposal editor</a>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="brand" href="index.html" aria-label="About ScopeKit"><img src="icon.svg" width="36" height="36" alt="">ScopeKit</a>
+      <span id="save" role="status"></span>
+      <nav aria-label="Proposal files">
+        <input id="file" type="file" accept="application/json,.json" hidden>
+        <button class="plain" id="import" aria-label="Import JSON" title="Import JSON"><i data-icon="upload"></i><span>Import<span class="long"> JSON</span></span></button>
+        <button class="plain" id="export" aria-label="Export JSON" title="Export JSON"><i data-icon="download"></i><span>Export<span class="long"> JSON</span></span></button>
+        <button class="primary" id="print" aria-label="Print or save as PDF"><i data-icon="print"></i>Print<span class="print-label"> / PDF</span></button>
+      </nav>
+    </div>
+  </header>
+  <noscript>Enable JavaScript to edit and preview your proposal.</noscript>
+  <div class="wrap"><div id="notice" class="notice" role="alert" hidden></div></div>
+  <div class="mobile-switch wrap" role="group" aria-label="Workspace view">
+    <button id="edit-tab" aria-pressed="true"><i data-icon="edit"></i>Edit</button>
+    <button id="preview-tab" aria-pressed="false"><i data-icon="eye"></i>Preview</button>
+  </div>
+  <main class="wrap workspace" id="workspace">
+    <section id="editor" aria-labelledby="builder-title">
+      <div class="toolbar">
+        <h1 id="builder-title">Proposal builder</h1>
+        <button id="new" class="outline"><i data-icon="plus"></i>New proposal</button>
+      </div>
+      <form autocomplete="off" id="details" novalidate>
+        <details open>
+          <summary><span class="badge"><i data-icon="briefcase"></i></span>Project details<i data-icon="chevron"></i></summary>
+          <div class="fields">
+            <label class="wide">Project name<input name="project" placeholder="e.g. Website Redesign"></label>
+            <label>Client name<input name="client" placeholder="Client or company"></label>
+            <label>Your name or studio<input name="author" placeholder="Your name or business"></label>
+            <label>Proposal date<input name="date" type="date" min="0001-01-01" max="9999-12-31"></label>
+            <label>Currency<span class="select"><select name="currency"></select><i data-icon="chevron"></i></span></label>
+            <label class="wide">Project overview<textarea name="overview" rows="3" placeholder="Summarize the project and its goals."></textarea></label>
+          </div>
+        </details>
+        <details open>
+          <summary><span class="badge"><i data-icon="layers"></i></span>Deliverables<i data-icon="chevron"></i></summary>
+          <div class="section-body">
+            <div class="item-grid list-head" aria-hidden="true"><span>Deliverable</span><span>Hours</span><span id="rate-label">Rate ($)</span></div>
+            <div id="items"></div>
+            <button type="button" class="add" id="add-item"><i data-icon="plus"></i>Add deliverable</button>
+            <p class="error" role="alert" id="number-error" hidden>Use positive numbers or zero, with up to two decimal places. Maximum 99,999.99 hours and 99,999,999.99 per hour.</p>
+            <div class="calc-bar" aria-live="polite" aria-atomic="true"><span id="hours"></span><strong id="total"></strong></div>
+          </div>
+        </details>
+        <details open>
+          <summary><span class="badge"><i data-icon="exclude"></i></span>Exclusions<i data-icon="chevron"></i></summary>
+          <div class="section-body">
+            <label>Out of scope <span class="hint">One per line</span><textarea rows="3" name="exclusions" placeholder="List work or costs excluded from this quote."></textarea></label>
+          </div>
+        </details>
+        <details open>
+          <summary><span class="badge"><i data-icon="calendar"></i></span>Milestones<i data-icon="chevron"></i></summary>
+          <div class="section-body">
+            <div class="milestone-grid list-head" aria-hidden="true"><span>Milestone</span><span>Target date or period</span></div>
+            <div id="milestones"></div>
+            <button type="button" class="add" id="add-milestone"><i data-icon="plus"></i>Add milestone</button>
+          </div>
+        </details>
+        <details open>
+          <summary><span class="badge"><i data-icon="terms"></i></span>Revisions &amp; terms<i data-icon="chevron"></i></summary>
+          <div class="fields">
+            <label class="wide">Revisions<textarea rows="2" name="revisions" placeholder="Specify the number of rounds and what each covers."></textarea></label>
+            <label class="wide">Terms<textarea rows="4" name="terms" placeholder="Include approvals, responsibilities, and change requests."></textarea></label>
+          </div>
+        </details>
+      </form>
+      <footer>
+        <p>Drafts stay in this browser. Export JSON to keep a backup.</p>
+        <a href="index.html">About ScopeKit</a><span>·</span><button class="link" id="example">Load example</button>
+      </footer>
+    </section>
+    <section id="preview" aria-labelledby="preview-title">
+      <div class="toolbar">
+        <h2 id="preview-title"><i data-icon="eye"></i>Live preview</h2>
+        <div id="colors" role="group" aria-label="Proposal accent color"></div>
+        <button class="expand" id="expand" aria-label="Expand preview" title="Expand preview"><i data-icon="expand"></i></button>
+      </div>
+      <div class="stage" tabindex="0" role="region" aria-label="Scrollable proposal preview">
+        <div class="paper" id="paper"><article id="proposal"></article></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="confirm" aria-labelledby="question" aria-describedby="warning">
+    <h2 id="question"></h2>
+    <p id="warning">This replaces the draft in this browser. Export JSON first if you want to keep a copy.</p>
+    <div class="actions"><button class="outline" id="cancel">Cancel</button><button class="primary" id="replace">Replace draft</button></div>
+  </dialog>
+  <dialog id="full" aria-label="Expanded preview">
+    <div class="full-head"><strong>Proposal preview</strong><button class="primary" id="full-print"><i data-icon="print"></i>Print / PDF</button><button id="close" aria-label="Close preview" autofocus><i data-icon="close"></i></button></div>
+    <div class="stage" tabindex="0" aria-label="Scrollable proposal" role="region"><div class="paper"></div></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
